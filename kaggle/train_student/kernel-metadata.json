@@ -1,0 +1,18 @@
+{
+  "id": "akhjanyerkin/zhen-train-student",
+  "title": "zhen-train-student",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "akhjanyerkin/zhen-src",
+    "akhjanyerkin/zhen-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,34 @@
+[project]
+name = "zh-en-translation"
+version = "0.1.0"
+description = "On-device context-aware zh->en web-novel translator (series bible + sliding window)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic==2.14.4",
+    "pyyaml==6.0.3",
+    "jieba==0.42.1",
+    # tokenizer + chat template only locally (no torch needed); Hy-MT3 needs >=5.6
+    "transformers==5.25.0",
+    "jinja2==3.1.6",
+    "pypinyin==0.55.0",
+]
+
+[project.optional-dependencies]
+api = ["openai==3.62.2"]          # API teacher backend (later)
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+# smoke/kernel scripts catch everything on purpose to record tracebacks in their output JSON
+"kaggle/**" = ["BLE001"]
+"src/kaggle_env.py" = ["BLE001"]
+"src/teacher.py" = ["BLE001"]

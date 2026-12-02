@@ -1,0 +1,55 @@
+# Single source of truth for model IDs, generation params and Kaggle settings.
+# Model IDs/licenses verified on huggingface.co on 2026-12-02.
+student:
+  id: tencent/Hy-MT3-1.8B            # Apache-2.0, arch hunyuan_v1_dense, transformers>=5.6
+  fallbacks:
+    - tencent/Hy-MT2-1.8B            # Apache-2.0, same arch -> drop-in
+    - Qwen/Qwen3-1.7B                # Apache-2.0, needs template changes
+  max_seq_len: 2048
+
+teacher:
+  backend: vllm                      # vllm | openai_compat (API, later)
+  id: tencent/Hy-MT3-7B              # Apache-2.0, ~16 GB fp16 -> tensor_parallel 2x T4
+  tensor_parallel_size: 2
+  dtype: float16                     # T4: no bf16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.92
+
+# Recommended by the Hy-MT3 model card (no system prompt)
+generation:
+  temperature: 0.7
+  top_p: 0.6
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 1024
+
+prompt:
+  window_pairs: 3                    # previous source/translation pairs
+  window_token_cap: 1500
+  bible_token_target: [300, 600]
+
+kaggle:
+  username: akhjanyerkin
+  code_dataset: zhen-src             # private dataset holding src/ + configs/
+  machine_shape: NvidiaTeslaT4       # T4 x2 (P100 is retired on Kaggle)
+
+data:
+  holdout_novels: ["Rebirth of the Wild Era"]   # never trained on: measures generalization to new novels
+  test_frac: 0.05                               # last 5% of chapters of each other novel -> test
+  min_test_chapters: 10
+  gap_chapters: 3                               # excluded between train and test
+
+train:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  epochs: 1
+  per_device_batch: 2
+  grad_accum: 8               # effective batch 16
+  lr: 1.0e-4                  # lower than the smoke test's 2e-4 (fp16 loss spike)
+  warmup_steps: 5
+  max_grad_norm: 0.5
+  save_steps: 100             # checkpoint every N optimizer steps; resume picks the latest
+  eval_steps: 100
+  n_eval_loss: 60             # test examples used for eval loss
+  n_samples: 12               # test chunks translated before/after training

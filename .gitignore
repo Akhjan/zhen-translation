@@ -1,0 +1,14 @@
+# copyrighted novel text and generated data never go in git
+data/
+samples/*.txt
+!samples/README.md
+build/
+outputs/
+*.gguf
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.DS_Store

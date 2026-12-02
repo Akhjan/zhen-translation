@@ -1,0 +1,26 @@
+{
+  "title_zh": "",
+  "title_en": "Biology guy",
+  "names": [
+    {"zh": "胥岸青", "en": "Xu Anqing", "note": "Yang Rui's former PKU rival, interning at the municipal committee via his parents' connections"},
+    {"zh": "杨锐", "en": "Yang Rui", "note": "protagonist, reborn scientist, founder of Huarui Lab"}
+  ],
+  "terms": [
+    {"zh": "包分配", "en": "job assignment", "note": "state-assigned jobs for graduates"},
+    {"zh": "直升机干部", "en": "helicopter cadre", "note": "cadre promoted fast without grassroots experience"},
+    {"zh": "团委", "en": "Youth League committee", "note": ""},
+    {"zh": "市委", "en": "municipal Party committee", "note": ""},
+    {"zh": "后世", "en": "in later years", "note": "the narrator's future/original timeline"},
+    {"zh": "大院", "en": "compound", "note": "residential compound of a work unit"}
+  ],
+  "style": {
+    "keep_pinyin_names": true,
+    "address": [
+      {"zh": "王姐", "en": "Sister Wang", "note": ""},
+      {"zh": "小胥", "en": "Little Xu", "note": ""}
+    ],
+    "notes": ["1980s China setting: keep era terms, avoid modern slang."],
+    "tl_notes_allowed": true
+  },
+  "summary": "1980s China. Yang Rui, a reborn scientist, runs Huarui Lab; his former Peking University rival Xu Anqing has given up academia and is interning at the municipal Party committee, on the career path his parents arranged."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "akhjanyerkin/zhen-overnight",
+  "title": "zhen-overnight",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "akhjanyerkin/zhen-src",
+    "akhjanyerkin/zhen-data",
+    "akhjanyerkin/zhen-cometkiwi"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "akhjanyerkin/zhen-train-student"
+  ],
+  "model_sources": []
+}

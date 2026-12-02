@@ -167,6 +167,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--n-test", type=int, default=150, help="per test set")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--rebuild-test", action="store_true", help="regenerate the frozen test sets")
+    ap.add_argument("--pool-only", action="store_true",
+                    help="write every train chunk unaugmented to pool.jsonl (for QE filtering) and stop")
     a = ap.parse_args(argv)
     cfg = load_config()
     max_tokens = cfg["student"]["max_seq_len"]
@@ -230,6 +232,10 @@ def main(argv: list[str] | None = None) -> None:
                 stats[f"{name}_idiom"] += ex["meta"]["idiom"]
         stats[f"{name}_written"] = kept
 
+    if a.pool_only:
+        write("pool", train, augment=False)
+        print(json.dumps({k: v for k, v in stats.items() if k.startswith(("pool", "chunks"))}, indent=2))
+        return
     write("train", [train[i] for i in chosen], augment=True)
     # test sets are frozen once written, so scores stay comparable across training runs
     test_rng = random.Random(a.seed + 1)                     # independent of train sampling

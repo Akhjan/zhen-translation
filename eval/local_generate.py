@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> None:
 
     rows, spans = build_eval_rows(a.data)
     if a.merge:
-        prev = {key(r): r for r in map(json.loads, a.merge.read_text(encoding="utf-8").splitlines())}
+        prev = {key(r): r for r in map(json.loads, a.merge.read_text(encoding="utf-8").rstrip("\n").split("\n"))}
         for r in rows:
             r.update({k: v for k, v in prev.get(key(r), {}).items() if k not in r})
     if a.limit:

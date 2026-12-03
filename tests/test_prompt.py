@@ -126,3 +126,8 @@ def test_drop_entries_bounds():
     assert drop_entries(BIBLE, random.Random(0), p=0.0) == BIBLE
     empty = drop_entries(BIBLE, random.Random(0), p=1.0)
     assert not empty.names and not empty.terms and not empty.style.address and empty.summary
+
+
+def test_parse_output_tolerates_malformed_markers():
+    p = parse_output("⟦1⟧ One.\n⟦2⟦ Two.\n⟦ 3 ⟧ Three.", 3)
+    assert p.paragraphs == ["One.", "Two.", "Three."] and p.complete

@@ -243,6 +243,8 @@ class Parsed:
 
 
 _TL_RE = re.compile(r"^\s*\[TL note:\s*(.*?)\]\s*$", re.MULTILINE)
+# lenient on output: models sometimes close a marker with the wrong bracket (⟦3⟦) or add spaces (⟦ 3 ⟧)
+_OUT_MARK_RE = re.compile(r"⟦\s*(\d+)\s*[⟧⟦]")
 
 
 def parse_output(text: str, n: int) -> Parsed:
@@ -250,12 +252,12 @@ def parse_output(text: str, n: int) -> Parsed:
     notes = _TL_RE.findall(text)
     body = _TL_RE.sub("", text)
     out: list[str | None] = [None] * n
-    pieces = _MARK_RE.split(body)
+    pieces = _OUT_MARK_RE.split(body)
     # pieces = [pre, idx1, text1, idx2, text2, ...]
     for idx, chunk in zip(pieces[1::2], pieces[2::2]):
         i = int(idx) - 1
         if 0 <= i < n and out[i] is None and chunk.strip():
             out[i] = chunk.strip()
-    if n == 1 and out[0] is None and body.strip() and not _MARK_RE.search(body):
+    if n == 1 and out[0] is None and body.strip() and not _OUT_MARK_RE.search(body):
         out[0] = body.strip()   # tolerate a bare single-paragraph answer
     return Parsed(out, notes)

@@ -60,8 +60,8 @@ def main():
     cfg = load_config(find("**/configs/phase1.yaml"))
     S, T = cfg["student"], cfg["train"]
     data_dir = find("**/examples/train.jsonl").parent
-    train_ex = [json.loads(line) for line in (data_dir / "train.jsonl").read_text(encoding="utf-8").splitlines()]
-    test_ex = [json.loads(line) for line in (data_dir / "test.jsonl").read_text(encoding="utf-8").splitlines()]
+    train_ex = [json.loads(line) for line in (data_dir / "train.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")]
+    test_ex = [json.loads(line) for line in (data_dir / "test.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")]
     metrics: dict = {"env": gpu_report(), "n_train": len(train_ex), "student": S["id"], "train_cfg": T}
 
     def save_json(name, obj):

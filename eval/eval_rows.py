@@ -14,12 +14,12 @@ def build_eval_rows(data: Path, span_bible: str = "biology_guy.draft.json") -> t
     """data = the zhen-data root (examples/, eval/, bibles/). Returns (rows, spans)."""
     rows = []
     for split in ("test", "test_novel"):
-        for k, line in enumerate((data / "examples" / f"{split}.jsonl").read_text(encoding="utf-8").splitlines()):
+        for k, line in enumerate((data / "examples" / f"{split}.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")):
             ex = json.loads(line)
             rows.append({"set": split, "idx": k, "meta": ex["meta"], "messages": ex["messages"][:1],
                          "source": ex["messages"][0]["content"].split("【待翻译文本】")[-1].strip(),
                          "reference": ex["messages"][1]["content"]})
-    spans = [json.loads(x) for x in (data / "eval" / "hard_spans.jsonl").read_text(encoding="utf-8").splitlines()]
+    spans = [json.loads(x) for x in (data / "eval" / "hard_spans.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")]
     bible = Bible.model_validate_json((data / "bibles" / span_bible).read_text(encoding="utf-8"))
     for it in spans:
         msgs = build_messages(bible, [it["source"]], [Pair(w["zh"], w["en"]) for w in it["window"]],

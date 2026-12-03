@@ -97,7 +97,7 @@ def phase_consistency():
     from novelflow_loader import slugify
     from prompt import Bible, Pair, build_messages, parse_output
     sid = load_config(code / "configs" / "phase1.yaml")["student"]["id"]
-    chapters = [json.loads(x) for x in (data / "examples" / "consistency.jsonl").read_text(encoding="utf-8").splitlines()]
+    chapters = [json.loads(x) for x in (data / "examples" / "consistency.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")]
     bible = Bible.model_validate_json((data / "bibles" / f"{slugify(chapters[0]['novel'])}.draft.json").read_text(encoding="utf-8"))
     # fixed chunking (same for every system); references kept for scoring
     plans = []
@@ -145,7 +145,7 @@ def phase_pool():
     t_start = float(T_START_FILE.read_text())
     out = WORK / "pool_base.jsonl"
     done = sum(1 for _ in out.open(encoding="utf-8")) if out.exists() else 0
-    lines = (data / "examples" / "pool.jsonl").read_text(encoding="utf-8").splitlines()
+    lines = (data / "examples" / "pool.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")
     llm = make_llm(sid, tp=1, mem=0.88)
     batch = 2000
     for k in range(done, len(lines), batch):
@@ -177,7 +177,7 @@ def phase_qe():
     # teacher on the test sets: ref-based COMET + Kiwi
     tpath = WORK / "teacher_outputs.jsonl"
     if tpath.exists():
-        rows = [json.loads(x) for x in tpath.read_text(encoding="utf-8").splitlines()]
+        rows = [json.loads(x) for x in tpath.read_text(encoding="utf-8").rstrip("\n").split("\n")]
         rows = [r for r in rows if r["set"] != "spans"]
         comet = load_from_checkpoint(download_model("Unbabel/wmt22-comet-da"))
         for name, model, with_ref in (("comet_ref", comet, True), ("comet_qe", kiwi, False)):
@@ -193,8 +193,8 @@ def phase_qe():
     # pool: Kiwi of the corpus target and of the base output, per segment
     bpath = WORK / "pool_base.jsonl"
     if bpath.exists():
-        base = {r["i"]: r["base"] for r in map(json.loads, bpath.read_text(encoding="utf-8").splitlines())}
-        lines = (data / "examples" / "pool.jsonl").read_text(encoding="utf-8").splitlines()
+        base = {r["i"]: r["base"] for r in map(json.loads, bpath.read_text(encoding="utf-8").rstrip("\n").split("\n"))}
+        lines = (data / "examples" / "pool.jsonl").read_text(encoding="utf-8").rstrip("\n").split("\n")
         idx = sorted(base)
         exs = [json.loads(lines[i]) for i in idx]
         srcs = [src_of(e["messages"][0]["content"]) for e in exs]

@@ -32,7 +32,7 @@ def main():
             if x.startswith("--"):
                 break
             systems.append(x)
-    rows = [json.loads(line) for line in Path(src).read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(line) for line in Path(src).read_text(encoding="utf-8").rstrip("\n").split("\n")]
     rows = [r for r in rows if r.get("set") != "spans"]
     from comet import download_model, load_from_checkpoint
 

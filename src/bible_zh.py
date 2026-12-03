@@ -89,9 +89,8 @@ def common_words() -> set[str]:
 
 
 def normalize(c: Candidate, o: str) -> str:
-    o = clean_rendering(o)
+    o = _ARTICLE.sub("", clean_rendering(o))          # 'The PLA' -> 'PLA', 'The Education Bureau' -> ...
     if c.kind == "term":
-        o = _ARTICLE.sub("", o)
         words = o.split()
         proper = all(w[0].isupper() for w in words if w.lower() not in _SMALL) and \
             (len(words) > 1 or words[0].lower() not in common_words())     # 'Wujiaochang' stays capitalized
@@ -155,7 +154,7 @@ def fragments(cands: list[Candidate], paragraphs: list[str], dominance: float = 
                     right[p[m.end()]] += 1
                 if m.start() > 0:
                     left[p[m.start() - 1]] += 1
-        if n >= 5:
+        if n >= 3:
             for side in (right, left):
                 ch, k = side.most_common(1)[0] if side else ("", 0)
                 if k >= dominance * n and re.match(r"[㐀-鿿]", ch or " "):
@@ -201,8 +200,6 @@ def decide(c: Candidate, raw: list[str]) -> tuple[str, str, str, list[str]]:
                 pass                                    # 'Anna' for 安娜: one word on purpose, keep it
             elif any(norm_key(o) == py[0] for o in outs) or pinyin_like(en, py[1]):
                 return py[1], "high", "", [v for v in {en, *variants} if norm_key(v) != py[0]]
-        elif c.kind == "name" and (py := pinyin_forms(c.zh)) and norm_key(en) == py[0]:
-            en = py[1]
         if c.kind == "address" and " " not in en and not re.search(r"[a-z][A-Z]", en):
             return en, "low", "address without its title", variants
     elif len(en) < 3:
